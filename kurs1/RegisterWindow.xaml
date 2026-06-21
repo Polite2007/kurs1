@@ -1,0 +1,71 @@
+﻿<Window x:Class="kurs1.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" Height="650" Width="450" 
+        WindowStartupLocation="CenterScreen" Background="#F3F4F6">
+
+    <Border Background="White" CornerRadius="20" Margin="20" Padding="25">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" Opacity="0.1"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Заголовок -->
+                <RowDefinition Height="*"/>
+                <!-- Поля ввода с прокруткой -->
+                <RowDefinition Height="Auto"/>
+                <!-- Кнопки внизу -->
+            </Grid.RowDefinitions>
+
+            <!-- 1. Заголовок -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="Создать аккаунт" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center"/>
+                <TextBlock Text="Заполните все данные" Foreground="Gray" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- 2. Поля ввода (Прокручиваются) -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="ФИО" Margin="0,5"/>
+                    <TextBox x:Name="FullNameBox" Height="35" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Email" Margin="0,5"/>
+                    <TextBox x:Name="EmailBox" Height="35" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Пароль" Margin="0,5"/>
+                    <PasswordBox x:Name="PassBox" Height="35" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Ваша роль" Margin="0,5"/>
+                    <ComboBox x:Name="RoleBox" Height="35" Margin="0,0,0,10" SelectionChanged="RoleBox_SelectionChanged">
+                        <ComboBoxItem Content="student" IsSelected="True"/>
+                        <ComboBoxItem Content="teacher"/>
+                        <ComboBoxItem Content="admin"/>
+                    </ComboBox>
+
+                    <!-- Этот блок скрывается/показывается -->
+                    <StackPanel x:Name="StudentFields" Visibility="Visible">
+                        <TextBlock Text="Выберите учебную группу" Margin="0,5"/>
+                        <ComboBox x:Name="GroupBox" Height="35" DisplayMemberPath="Name" Margin="0,0,0,10"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 3. Кнопки (ВСЕГДА ВИДНЫ) -->
+            <StackPanel Grid.Row="2" Margin="0,20,0,0">
+                <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ" 
+                        Style="{StaticResource ModernButton}" 
+                        Height="45" 
+                        Click="Register_Click" 
+                        Margin="0,0,0,10"/>
+
+                <Button Content="Вернуться ко входу" 
+                        Background="Transparent" 
+                        BorderThickness="0" 
+                        Foreground="Blue" 
+                        Click="Back_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
